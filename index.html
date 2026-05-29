@@ -1,0 +1,1198 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CartelerÃ­a Interna Â· Hospital Universitario Austral Ã— Popcorn</title>
+<meta name="description" content="Sistema de comunicaciÃ³n interna digital para el Hospital Universitario Austral. Propuesta premium de cartelerÃ­a digital interna preparada por Popcorn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0A;
+  --black-2:#111114;
+  --purple:#6B21D6;
+  --purple-deep:#2A0F5C;
+  --purple-soft:#3D1D7A;
+  --cyan:#5EEAD4;
+  --cyan-deep:#0FB39A;
+  --white:#FFFFFF;
+  --gray-100:#F5F5F7;
+  --gray-300:#C4C4CF;
+  --gray-500:#8E8E9C;
+  --gray-700:#3A3A44;
+  --gray-900:#1A1A20;
+  /* Acento institucional Austral â€” usado dentro de las pantallas/mockups */
+  --austral:#1825AA;
+  --austral-mid:#3D4ED6;
+  --austral-deep:#121A66;
+  --austral-ink:#202736;
+  --austral-warm:#2BB673;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--black);color:var(--white);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.serif-italic{font-style:normal;font-weight:inherit;color:var(--cyan)}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:24px;display:inline-block}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+h1{font-size:clamp(40px,5.5vw,72px)}
+h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:18px}
+h3{font-size:18px;font-weight:700;letter-spacing:-0.01em;line-height:1.3}
+p{color:var(--gray-300);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--purple);color:var(--white)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1400px;margin:0 auto}
+.logo{width:78px;height:78px;flex-shrink:0;display:block;background-size:contain;background-repeat:no-repeat;background-position:center;background-image:url("data:image/png;base64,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")}
+.nav-links{display:flex;gap:34px}
+.nav-links a{font-size:14px;color:var(--gray-300);font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer;transition:transform 0.15s,background 0.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--purple);color:var(--white)}
+.btn-primary:hover{background:#7d2ef0}
+.btn-cyan{background:var(--cyan);color:var(--black)}
+.btn-cyan:hover{background:#7df3df}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,0.2);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* SECTIONS */
+.section{padding:84px 0}
+.section-dark{background:var(--black)}
+.section-darker{background-color:var(--black-2);background-image:radial-gradient(circle at 20% 10%,rgba(107,33,214,0.08) 0%,transparent 40%),linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
+.section-purple{background:linear-gradient(180deg,var(--purple) 0%,var(--purple-soft) 100%)}
+.section-purple-deep{background-color:var(--purple-deep);background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:56px 56px,56px 56px}
+.section-light{background:var(--gray-100);color:var(--black)}
+.section-light p{color:var(--gray-700)}
+.section-light h2,.section-light h3,.section-light h4{color:var(--purple-deep)}
+.section-light .eyebrow{color:var(--purple)}
+.section-header{max-width:820px;margin-bottom:44px}
+.section-header h2{color:inherit}
+.section-header p{font-size:17px;margin-top:14px;line-height:1.55}
+
+.lede{font-size:clamp(22px,2.6vw,30px);line-height:1.35;color:var(--white);font-weight:500;margin-bottom:28px;max-width:880px;letter-spacing:-0.01em}
+.lede em{font-style:normal;color:var(--cyan);font-weight:600}
+.body-text p{font-size:16px;line-height:1.7;max-width:820px;margin-bottom:18px}
+.body-text p strong{color:var(--white);font-weight:600}
+.insight-pull{border-left:3px solid var(--cyan);padding:8px 0 8px 28px;margin:36px 0;max-width:860px}
+.insight-pull .quote{font-size:clamp(20px,2.4vw,28px);line-height:1.35;color:var(--white);font-weight:500;letter-spacing:-0.01em}
+.insight-pull .attr{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray-500);margin-top:18px;font-weight:600}
+.text-cyan{color:var(--cyan)}
+
+/* PILL */
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:rgba(94,234,212,0.12);border:1px solid rgba(94,234,212,0.3);font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:36px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 18%,rgba(94,234,212,0.12) 0%,transparent 52%),radial-gradient(ellipse at 12% 88%,rgba(107,33,214,0.28) 0%,transparent 55%),linear-gradient(180deg,#1A0F2E 0%,var(--purple-deep) 60%,#0F0820 100%);padding:72px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+.hero h1{margin-bottom:22px;color:var(--white)}
+.hero h1 .serif-italic{color:var(--cyan)}
+.hero-bajada{font-size:18px;color:rgba(255,255,255,0.85);max-width:560px;margin-bottom:32px;line-height:1.6}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-co{display:flex;align-items:center;gap:18px;margin-bottom:30px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.55);font-weight:600}
+.hero-co .x{color:var(--cyan)}
+
+/* META BAND */
+.meta{background:linear-gradient(180deg,var(--purple) 0%,#3a1399 100%);padding:34px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
+.meta-item .meta-label{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:8px}
+.meta-item .meta-value{font-size:15px;font-weight:700;color:var(--white)}
+
+/* ========================================================= */
+/* SIGNAGE â€” mockups de pantalla (nÃºcleo visual de la propuesta) */
+/* ========================================================= */
+.signage-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+@media(max-width:980px){.signage-row{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.signage-row{grid-template-columns:1fr}}
+
+/* Marco de TV / pantalla */
+.tv{background:linear-gradient(145deg,#1c1c22,#070708);border-radius:18px;padding:14px;box-shadow:0 26px 70px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.07)}
+.tv.lg{padding:16px;border-radius:22px}
+.screen{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.25)}
+.tv-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray-500);font-weight:600}
+.tv-foot .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan-deep);box-shadow:0 0 8px var(--cyan-deep)}
+.tv-foot .live{display:flex;align-items:center;gap:7px}
+
+/* Pantalla en contexto: montada en pared de hospital */
+.tv-context{position:relative;border-radius:18px;overflow:hidden;padding:46px 40px 40px;background:linear-gradient(180deg,#EAF3F2 0%,#D7E7E5 58%,#C3D9D6 58.5%,#B6CECB 100%);box-shadow:0 26px 70px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.5)}
+.tv-context::before{content:"";position:absolute;left:0;top:0;right:0;height:58%;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 78px,rgba(0,0,0,0.025) 78px 79px)}
+.tv-context .tv{max-width:540px;margin:0 auto}
+.tv-context .ctx-cap{position:absolute;left:24px;bottom:16px;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--austral-deep);font-weight:700;opacity:0.7}
+
+/* ----- contenidos de pantalla (la marca dentro es Austral) ----- */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:7.5% 8%;color:var(--austral-ink);font-family:'General Sans','Inter',sans-serif}
+.scr-mark{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-0.01em;font-size:clamp(11px,1.5vw,15px);color:var(--austral-deep)}
+.scr-mark::before{display:none}
+.scr-logo{display:block;background:url('logo_white.png') left center/contain no-repeat;width:clamp(50px,8vw,80px);height:clamp(20px,3.2vw,32px)}
+.scr--soft .scr-logo{background-image:url('austral-logo-color.png')}
+.scr-mark .light{color:var(--austral);font-weight:600}
+.scr-kicker{font-size:clamp(8px,1.2vw,11px);font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--austral);margin-bottom:auto}
+.scr-body{display:flex;flex-direction:column;justify-content:center;flex:1;gap:0.4em}
+.scr-title{font-size:clamp(18px,3.6vw,34px);font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:var(--austral-ink)}
+.scr-title .hl{color:var(--austral)}
+.scr-sub{font-size:clamp(9px,1.5vw,14px);line-height:1.4;color:#44506b;font-weight:500;max-width:80%}
+.scr-rule{width:42px;height:4px;border-radius:4px;background:var(--austral-mid);margin:0.5em 0}
+.scr-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.scr-tag{font-size:clamp(7px,1.1vw,10px);letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:var(--austral-deep);opacity:0.75}
+
+/* variantes de fondo */
+.scr--soft{background:radial-gradient(120% 120% at 90% 0%,#EEF1FF 0%,#fff 62%)}
+.scr--teal{background:linear-gradient(150deg,var(--austral-deep) 0%,var(--austral) 100%);color:#fff}
+.scr--teal .scr-mark,.scr--teal .scr-title,.scr--teal .scr-kicker{color:#fff}
+.scr--teal .scr-mark::before{background:#fff}
+.scr--teal .scr-sub{color:rgba(255,255,255,0.85)}
+.scr--teal .scr-rule{background:var(--austral-warm)}
+.scr--teal .scr-tag{color:rgba(255,255,255,0.8)}
+.scr--photo{color:#fff}
+.scr--photo .scr-mark,.scr--photo .scr-title,.scr--photo .scr-kicker{color:#fff}
+.scr--photo .scr-mark::before{background:#fff}
+.scr--photo .scr-sub{color:rgba(255,255,255,0.9)}
+/* "foto" institucional: duotono cÃ¡lido-humano con viÃ±eta */
+.ph{position:absolute;inset:0;background:linear-gradient(135deg,#0b1340 0%,#1825AA 52%,#3D4ED6 100%)}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 25% 20%,rgba(255,255,255,0.18) 0%,transparent 55%),radial-gradient(70% 80% at 90% 100%,rgba(5,9,40,0.6) 0%,transparent 60%)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,45,0.12) 0%,rgba(8,12,40,0.8) 100%)}
+.ph-grain{position:absolute;inset:0;opacity:0.5;background-image:radial-gradient(rgba(255,255,255,0.06) 1px,transparent 1px);background-size:5px 5px}
+
+/* QR */
+.qr{width:clamp(40px,9vw,76px);height:clamp(40px,9vw,76px);background:#fff;border-radius:8px;padding:7%;box-shadow:0 6px 18px rgba(0,0,0,0.18);flex-shrink:0}
+.qr svg{display:block;width:100%;height:100%}
+.qr-wrap{display:flex;align-items:center;gap:12px}
+.qr-wrap .qr-cta{font-size:clamp(8px,1.3vw,12px);font-weight:700;color:var(--austral-deep);line-height:1.3}
+.scr--teal .qr-wrap .qr-cta,.scr--photo .qr-wrap .qr-cta{color:#fff}
+
+/* agenda mini */
+.scr-agenda{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.ag-row{display:flex;align-items:center;gap:8px;font-size:clamp(8px,1.3vw,12px);font-weight:600;color:#2b3658}
+.ag-row .d{background:var(--austral);color:#fff;border-radius:5px;padding:2px 6px;font-size:clamp(7px,1.1vw,10px);font-weight:800;letter-spacing:0.04em;flex-shrink:0}
+.scr--teal .ag-row{color:rgba(255,255,255,0.92)}
+.scr--teal .ag-row .d{background:var(--austral-warm);color:var(--austral-ink)}
+
+/* pasos */
+.scr-steps{display:flex;gap:8px;margin-top:6px}
+.st{flex:1;background:rgba(24,37,170,0.07);border:1px solid rgba(24,37,170,0.16);border-radius:8px;padding:7px 8px}
+.st .n{font-size:clamp(11px,2vw,18px);font-weight:800;color:var(--austral);line-height:1}
+.st .t{font-size:clamp(7px,1.1vw,10px);font-weight:600;color:#2b3658;margin-top:4px;line-height:1.25}
+.scr--teal .st{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25)}
+.scr--teal .st .n{color:var(--austral-warm)}
+.scr--teal .st .t{color:rgba(255,255,255,0.9)}
+
+/* prode / scoreboard */
+.scr-score{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.scr-score .team{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:clamp(8px,1.2vw,11px);font-weight:700}
+.scr-score .crest{width:clamp(20px,3.6vw,34px);height:clamp(20px,3.6vw,34px);border-radius:50%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3)}
+.scr-score .vs{font-weight:800;font-size:clamp(12px,2vw,20px);color:var(--austral-warm)}
+.scr-score .sc{background:rgba(255,255,255,0.14);border-radius:7px;padding:4px 9px;font-weight:800;font-size:clamp(12px,2vw,20px)}
+
+/* social row */
+.scr-social{display:flex;gap:7px;margin-top:6px}
+.scr-social .ic{width:clamp(18px,3vw,28px);height:clamp(18px,3vw,28px);border-radius:7px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;font-size:clamp(9px,1.6vw,14px);font-weight:800}
+
+/* dots de serie (4 placas) */
+.scr-dots{position:absolute;right:8%;bottom:7%;display:flex;gap:5px}
+.scr-dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:0.28}
+.scr-dots i.on{opacity:1}
+
+/* ESTRUCTURAS â€” bloque por estructura */
+.struct{padding:64px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.struct-grid{display:grid;grid-template-columns:0.92fr 1.08fr;gap:48px;align-items:center}
+.struct:nth-child(even) .struct-grid{grid-template-columns:1.08fr 0.92fr}
+.struct:nth-child(even) .struct-info{order:2}
+@media(max-width:900px){.struct-grid{grid-template-columns:1fr;gap:32px}.struct:nth-child(even) .struct-info{order:0}}
+.struct-num{font-family:'JetBrains Mono','SF Mono',monospace;font-size:13px;font-weight:700;letter-spacing:0.2em;color:var(--cyan);margin-bottom:14px}
+.struct-info h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:var(--white);margin-bottom:8px}
+.struct-info .concept{font-size:14px;letter-spacing:0.04em;color:var(--cyan);font-weight:600;margin-bottom:18px}
+.struct-info p{font-size:15px;line-height:1.65;color:rgba(255,255,255,0.78);margin-bottom:18px;max-width:520px}
+.struct-meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:11px;letter-spacing:0.04em;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--gray-300)}
+.chip b{color:var(--cyan);font-weight:700;margin-right:5px}
+.motion-note{margin-top:18px;font-size:12.5px;line-height:1.5;color:var(--gray-500);border-left:2px solid rgba(94,234,212,0.4);padding-left:14px;max-width:480px}
+.motion-note b{color:var(--cyan);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:5px}
+
+/* GRID de cards genÃ©ricas */
+.cards{display:grid;gap:18px}
+.cards-2{grid-template-columns:1fr 1fr}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.cards-3,.cards-4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards-2,.cards-3,.cards-4{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:28px;transition:border-color 0.2s,transform 0.2s}
+.card:hover{border-color:rgba(94,234,212,0.4);transform:translateY(-2px)}
+.card .ico{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--purple-soft));display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.card h4{font-size:18px;color:var(--white);margin-bottom:8px;line-height:1.2}
+.card p{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.74)}
+.card .k{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:12px}
+
+/* sistema visual â€” swatches/tokens */
+.vis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+@media(max-width:900px){.vis-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vis-grid{grid-template-columns:1fr}}
+.swatches{display:flex;gap:10px;margin-bottom:16px}
+.sw{flex:1;height:54px;border-radius:10px;border:1px solid rgba(255,255,255,0.1)}
+.sw-1{background:var(--austral-deep)}.sw-2{background:var(--austral)}.sw-3{background:var(--austral-mid)}.sw-4{background:var(--austral-warm)}
+.type-spec{display:flex;flex-direction:column;gap:2px}
+.type-spec .big{font-size:30px;font-weight:800;color:var(--white);letter-spacing:-0.02em}
+.type-spec .med{font-size:18px;font-weight:600;color:var(--gray-300)}
+.type-spec .sm{font-size:13px;font-weight:400;color:var(--gray-500)}
+
+/* video referencia */
+.video-wrap{position:relative;width:100%;max-width:980px;margin:32px auto 0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 80px rgba(0,0,0,0.5);cursor:pointer;background:var(--black)}
+.video-wrap::before{content:"";display:block;padding-top:56.25%}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cover{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(94,234,212,0.18),transparent 55%),linear-gradient(135deg,var(--purple-deep),#0F0820);display:flex;align-items:center;justify-content:center}
+.video-cover .pl{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,0.5);transition:transform 0.2s}
+.video-wrap:hover .pl{transform:scale(1.08)}
+.video-cover .pl .tri{width:0;height:0;border-left:24px solid var(--purple-deep);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.video-cover .lbl{position:absolute;left:28px;bottom:22px;text-align:left}
+.video-cover .lbl .s{display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:5px}
+.video-cover .lbl .t{font-size:16px;font-weight:700;color:var(--white)}
+.video-wrap.playing .video-cover{display:none}
+.video-caption{text-align:center;margin-top:18px;font-size:13px;color:var(--gray-500);font-weight:500}
+
+/* GALERÃA mensual mini-tiles */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.gal-grid{grid-template-columns:1fr 1fr}}
+.gal{aspect-ratio:1/1;border-radius:14px;border:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px}
+.gal span{position:relative;font-size:12px;font-weight:700;color:#fff;z-index:1}
+.gal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.6))}
+.gal-1{background:linear-gradient(135deg,#6B21D6,#3D1D7A)}
+.gal-2{background:linear-gradient(135deg,#0E8C7F,#0A5C56)}
+.gal-3{background:linear-gradient(135deg,#E7B25C,#B26A1C)}
+.gal-4{background:linear-gradient(135deg,#13A89A,#5EEAD4)}
+
+/* INVERSIÃ“N (interactiva) */
+.inv-block{margin-top:8px}
+.tier-list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:860px){.tier-list{grid-template-columns:1fr 1fr}}
+.tier-row{cursor:pointer;background:var(--white);border:2px solid #E5E5EA;border-radius:16px;padding:22px 20px;transition:all 0.18s;position:relative}
+.tier-row:hover{border-color:var(--purple)}
+.tier-row.selected{border-color:var(--purple);background:linear-gradient(135deg,#fff,#FAF6FF);box-shadow:0 10px 30px rgba(107,33,214,0.12)}
+.tier-row .tq{font-size:34px;font-weight:800;color:var(--purple-deep);letter-spacing:-0.03em;line-height:1}
+.tier-row .tl{font-size:12px;color:var(--gray-500);font-weight:600;margin:6px 0 14px}
+.tier-row .tp{font-size:17px;font-weight:800;color:var(--purple-deep);letter-spacing:-0.02em}
+.tier-row .tp small{font-size:11px;color:var(--gray-500);font-weight:600;margin-left:4px}
+.tier-row .mk{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid #C4C4CF;background:#fff;transition:all 0.18s}
+.tier-row.selected .mk{border-color:var(--purple);background:var(--purple)}
+.tier-row.selected .mk::after{content:"";position:absolute;left:6px;top:5px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.tier-row .best{position:absolute;top:-10px;left:18px;background:var(--cyan);color:var(--black);font-size:9px;font-weight:800;letter-spacing:0.12em;padding:4px 9px;border-radius:100px;text-transform:uppercase}
+
+.addon-list{display:grid;gap:12px;margin:18px 0}
+.addon-row{cursor:pointer;background:var(--white);border:1px solid #E5E5EA;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;transition:background 0.15s,border-color 0.15s}
+.addon-row:hover{background:#FAFAFC}
+.addon-row .mk{width:24px;height:24px;border-radius:7px;border:2px solid #C4C4CF;background:#fff;position:relative;flex-shrink:0;transition:all 0.15s}
+.addon-row.selected{border-color:var(--purple)}
+.addon-row.selected .mk{border-color:var(--purple);background:var(--purple)}
+.addon-row.selected .mk::after{content:"";position:absolute;left:7px;top:4px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.addon-row.locked{cursor:default;background:rgba(107,33,214,0.04);border-color:rgba(107,33,214,0.25)}
+.addon-row.locked .mk{border-color:var(--purple);background:var(--purple)}
+.addon-row.locked .mk::after{content:"";position:absolute;left:7px;top:4px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.addon-info h4{font-size:15px;font-weight:700;color:var(--purple-deep);margin-bottom:3px}
+.addon-info p{font-size:13px;color:var(--gray-500);margin:0;line-height:1.5}
+.addon-price{font-size:15px;font-weight:800;color:var(--purple-deep);white-space:nowrap}
+.addon-price small{font-size:10px;color:var(--gray-500);font-weight:600;display:block;text-align:right}
+
+.total-widget{margin-top:8px;background:linear-gradient(135deg,var(--purple-deep),var(--purple));border-radius:20px;padding:30px 32px;color:#fff}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.total-line .amt{font-weight:700;color:var(--cyan)}
+.total-line.muted{opacity:0.5}
+.total-line.final{border-bottom:none;padding-top:18px}
+.total-line.final .label-text{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.6);font-weight:600}
+.amt-big{font-size:30px;font-weight:800;letter-spacing:-0.03em;text-align:right}
+.amt-big small{font-size:12px;color:rgba(255,255,255,0.6);font-weight:600;margin-left:6px}
+.total-mensual{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.2);font-size:14px;color:rgba(255,255,255,0.85);line-height:1.55}
+.total-mensual b{color:var(--cyan)}
+.inv-disclaimer{font-size:12px;color:var(--gray-500);margin-top:18px;line-height:1.5}
+
+/* tabla incluye mensual */
+.incluye{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:8px}
+@media(max-width:600px){.incluye{grid-template-columns:1fr}}
+.incluye .row{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.82);line-height:1.5}
+.incluye .row .c{color:var(--cyan);font-weight:800;flex-shrink:0}
+.incluye .row b{color:#fff;font-weight:600}
+
+/* PASOS */
+.pasos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--white);border-radius:20px;border:1px solid #E5E5EA;overflow:hidden}
+@media(max-width:900px){.pasos-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.pasos-grid{grid-template-columns:1fr}}
+.paso{padding:30px;border-right:1px solid #F0F0F4;border-bottom:1px solid #F0F0F4}
+.paso-num{font-size:40px;font-weight:800;color:var(--purple);letter-spacing:-0.03em;line-height:1;margin-bottom:16px}
+.paso h4{font-size:17px;color:var(--purple-deep);margin-bottom:10px}
+.paso p{font-size:14px;line-height:1.55}
+.section-cta{text-align:center;margin-top:56px}
+
+/* DIFERENCIAL */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:24px}
+@media(max-width:768px){.diff-grid{grid-template-columns:1fr;gap:30px}}
+.diff-item .marker{font-size:11px;letter-spacing:0.18em;color:var(--cyan);font-weight:700;margin-bottom:12px;font-family:'JetBrains Mono','SF Mono',monospace}
+.diff-item h4{font-size:22px;color:var(--white);margin-bottom:12px;line-height:1.2}
+.diff-item p{font-size:15px;line-height:1.65}
+
+/* CIERRE */
+.cierre{background:radial-gradient(ellipse at 50% 0%,rgba(94,234,212,0.12),transparent 55%),linear-gradient(180deg,var(--purple-deep),#0F0820);padding:96px 0;text-align:center}
+.cierre h2{max-width:880px;margin:0 auto 22px;color:#fff}
+.cierre p{max-width:660px;margin:0 auto 14px;font-size:17px;color:rgba(255,255,255,0.82);line-height:1.6}
+.cierre .btn{margin-top:28px}
+
+/* FOOTER */
+.footer{background:var(--black);padding:48px 0 34px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-grid{display:grid;grid-template-columns:1fr auto auto;gap:48px;align-items:center}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr;gap:24px}}
+.footer-logo{display:flex;align-items:center;gap:14px}
+.footer-logo .logo{width:58px;height:58px}
+.footer-logo strong{font-size:15px;color:#fff;display:block}
+.footer-logo p{font-size:13px;color:var(--gray-500);margin-top:4px}
+.footer-validity{padding:12px 20px;border-radius:12px;background:rgba(255,255,255,0.05);font-size:12px;color:var(--gray-300)}
+.footer-validity strong{display:block;color:#fff;font-size:14px;margin-top:2px}
+.footer-contact{text-align:right}
+@media(max-width:768px){.footer-contact{text-align:left}}
+.footer-contact .label{font-size:11px;color:var(--gray-500);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.footer-contact .email{color:#fff;font-weight:500;font-size:15px}
+.footer-contact .who{font-size:12px;color:var(--gray-500);margin-top:2px}
+.footer-tagline{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;font-size:15px;font-weight:500;color:var(--gray-500)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s cubic-bezier(.2,.7,.2,1),transform 0.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal.delay-1{transition-delay:0.07s}.reveal.delay-2{transition-delay:0.14s}.reveal.delay-3{transition-delay:0.21s}.reveal.delay-4{transition-delay:0.28s}
+</style>
+</head>
+<body>
+<!-- QR reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="qr" viewBox="0 0 29 29">
+<rect width="29" height="29" fill="#fff"/>
+<rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/>
+<rect x="22" y="0" width="7" height="7"/><rect x="23" y="1" width="5" height="5" fill="#fff"/><rect x="24" y="2" width="3" height="3"/>
+<rect x="0" y="22" width="7" height="7"/><rect x="1" y="23" width="5" height="5" fill="#fff"/><rect x="2" y="24" width="3" height="3"/>
+<rect x="9" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/>
+<rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/>
+<rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/>
+<rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/>
+<rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="26" y="11" width="1" height="1"/>
+<rect x="3" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/>
+<rect x="0" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/>
+<rect x="2" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/>
+<rect x="9" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="26" y="19" width="1" height="1"/>
+<rect x="10" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/>
+<rect x="9" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/>
+<rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/>
+<rect x="9" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/>
+</symbol></svg>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo" role="img" aria-label="Popcorn"></div>
+    <div class="nav-links">
+      <a href="#concepto">Concepto</a>
+      <a href="#estructuras">Las 9 estructuras</a>
+      <a href="#sistema">Sistema visual</a>
+      <a href="#actualizacion">Actualización</a>
+      <a href="#inversion">Inversión</a>
+    </div>
+    <a href="#inversion" class="btn btn-cyan">Ver propuesta &rarr;</a>
+  </div>
+</nav>
+
+<!-- ============ 1 · PORTADA ============ -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-co"><span>Popcorn</span><span class="x">&times;</span><span>Hospital Universitario Austral</span></div>
+        <span class="pill">Sistema de comunicación interna digital</span>
+        <h1>Cartelería interna<br><span class="serif-italic">que cuida la cultura.</span></h1>
+        <p class="hero-bajada">Un ecosistema vivo de comunicación para las pantallas internas del Hospital Universitario Austral. No piezas sueltas: un canal cotidiano que informa, reconoce y acompaña a cada equipo — con la identidad institucional ya aprobada.</p>
+        <div class="hero-cta">
+          <a href="#estructuras" class="btn btn-cyan">Ver el sistema en pantalla &rarr;</a>
+          <a href="#inversion" class="btn btn-ghost">Inversión</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="tv-context">
+          <div class="tv lg">
+            <div class="screen">
+              <div class="ph"></div><div class="ph-grain"></div>
+              <div class="scr scr--photo">
+                <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+                <div class="scr-kicker">Lo que nos une</div>
+                <div class="scr-body">
+                  <div class="scr-title" style="font-weight:600">Nuestro propósito<br>nos une.</div>
+                  <div style="width:48px;height:4px;border-radius:4px;background:#fff;opacity:.92;margin:0.55em 0"></div>
+                  <div class="scr-sub">Cuidar a las personas con excelencia, compromiso y humanidad.</div>
+                </div>
+                <div class="scr-foot"><span class="scr-tag">#SomosAustral</span><span class="scr-dots" style="position:static"><i class="on"></i><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="tv-foot"><span class="live"><span class="dot"></span>En pantalla · Hall central</span><span>16:9 · Full HD</span></div>
+          </div>
+          <span class="ctx-cap">Simulación de pantalla interna · Hospital Universitario Austral</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- META BAND -->
+<section class="meta">
+  <div class="container">
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">Cliente</div><div class="meta-value">Hospital Universitario Austral</div></div>
+      <div class="meta-item"><div class="meta-label">Servicio</div><div class="meta-value">Cartelería digital interna</div></div>
+      <div class="meta-item"><div class="meta-label">Propuesta válida</div><div class="meta-value">Hasta 13 de junio de 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · INTRODUCCIÓN CONCEPTUAL ============ -->
+<section class="section section-dark" id="intro">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">01 · El punto de partida</span>
+      <h2>Las pantallas internas ya están. <span class="serif-italic">La oportunidad es qué dicen.</span></h2>
+    </div>
+    <p class="lede reveal">Todos los días, cientos de colaboradores del Hospital circulan frente a las mismas pantallas. Esa atención cotidiana es <em>un canal de comunicación institucional</em> esperando ser activado con criterio.</p>
+    <div class="body-text reveal">
+      <p>Una cartelera interna bien pensada no es decoración: es la forma más directa de <strong>acompañar la experiencia diaria de los equipos</strong>. De recordar lo importante, ordenar lo operativo, reconocer a las personas y sostener — en lectura rápida — la cultura que distingue al Hospital Universitario Austral.</p>
+      <p>La clave está en la coherencia. Cuando cada pantalla habla con la misma voz, la misma estética y el mismo manual de marca que la comunicación externa, la institución se ve <strong>ordenada, profesional y cercana</strong> también puertas adentro.</p>
+    </div>
+    <div class="insight-pull reveal">
+      <div class="quote">Comunicar claro hacia adentro es la primera forma de cuidar a quienes cuidan.</div>
+      <div class="attr">El principio que guía esta propuesta</div>
+    </div>
+  </div>
+</section>
+<!-- ============ 3 · CONCEPTO DEL SISTEMA ============ -->
+<section class="section section-purple-deep" id="concepto">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow" style="color:var(--cyan)">02 · El concepto</span>
+      <h2 style="color:#fff">Un ecosistema vivo, <span class="serif-italic">no piezas sueltas.</span></h2>
+      <p style="color:rgba(255,255,255,0.82)">Cada pantalla forma parte de un mismo sistema modular: nace de plantillas comunes, comparte identidad y crece sin rehacerse desde cero. Eso es lo que lo vuelve sostenible en el tiempo.</p>
+    </div>
+    <div class="cards cards-4 reveal">
+      <div class="card"><div class="ico">🔄</div><h4>Vivo</h4><p>Se renueva mes a mes. Nunca repite la misma pantalla por demasiado tiempo: la comunicación se mantiene fresca y relevante.</p></div>
+      <div class="card"><div class="ico">🧩</div><h4>Modular</h4><p>Estructuras y plantillas reutilizables. Cambiar un texto, una fecha o una foto no exige rediseñar la pieza.</p></div>
+      <div class="card"><div class="ico">📈</div><h4>Escalable</h4><p>Arranca con 9 estructuras y suma nuevas líneas cuando el Hospital lo necesite, sin perder coherencia.</p></div>
+      <div class="card"><div class="ico">🎯</div><h4>Coherente</h4><p>Una sola voz visual en todas las pantallas, alineada al manual de marca Austral ya aprobado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · OBJETIVOS DEL SISTEMA ============ -->
+<section class="section section-darker">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">03 · Para qué sirve</span>
+      <h2>Siete funciones, <span class="serif-italic">un mismo canal.</span></h2>
+      <p>La cartelera interna trabaja todos los días en varios frentes a la vez. Estos son los objetivos que ordena y potencia.</p>
+    </div>
+    <div class="cards cards-3 reveal">
+      <div class="card"><div class="k">— Informar</div><h4>Circular mejor la información</h4><p>Novedades, campañas y servicios internos llegan a todos por un canal común y visible.</p></div>
+      <div class="card"><div class="k">— Ordenar</div><h4>Comunicación interna prolija</h4><p>Menos avisos sueltos y carteles improvisados. Un sistema visual único y reconocible.</p></div>
+      <div class="card"><div class="k">— Reconocer</div><h4>Poner en valor a las personas</h4><p>Equipos, logros y trayectorias con el protagonismo que merecen.</p></div>
+      <div class="card"><div class="k">— Acompañar</div><h4>Estar en la rutina diaria</h4><p>Mensajes breves que acompañan momentos del día sin interrumpir el trabajo.</p></div>
+      <div class="card"><div class="k">— Fortalecer</div><h4>Sostener la cultura Austral</h4><p>Propósito, valores e identidad presentes de forma constante y cuidada.</p></div>
+      <div class="card"><div class="k">— Sostener</div><h4>Mantener el engagement</h4><p>Contenido dinámico y lúdico que invita a mirar, participar y volver.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · SISTEMA VISUAL PROPUESTO ============ -->
+<section class="section section-dark" id="sistema">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">04 · Sistema visual</span>
+      <h2>La identidad Austral, <span class="serif-italic">pensada para pantalla.</span></h2>
+      <p>No inventamos una estética nueva. Tomamos el manual de marca institucional ya aprobado y lo adaptamos al lenguaje del digital signage: lectura rápida, jerarquías claras y movimiento elegante.</p>
+    </div>
+
+    <div class="vis-grid">
+      <div class="card reveal">
+        <div class="k">— Paleta institucional</div>
+        <div class="swatches"><div class="sw sw-1"></div><div class="sw sw-2"></div><div class="sw sw-3"></div><div class="sw sw-4"></div></div>
+        <p>Verdes y teales Austral como base, con un acento cálido para los momentos humanos. Alto contraste para visibilidad en pantalla.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">— Tipografía</div>
+        <div class="type-spec"><span class="big">Aa</span><span class="med">Títulos de alto impacto</span><span class="sm">Cuerpos limpios y legibles a distancia</span></div>
+        <p>Sistema tipográfico institucional, jerarquías definidas para que el mensaje se lea en segundos.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">— Tratamiento fotográfico</div>
+        <div style="height:54px;border-radius:10px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.1)"><div class="ph"></div><div class="ph-grain"></div></div>
+        <p>Fotografía real del Hospital: equipos en acción, espacios y retratos humanos, con overlays suaves para sostener el texto.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">— Iconografía & módulos</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px"><div class="card" style="flex:1;padding:0;height:54px;display:flex;align-items:center;justify-content:center;font-size:22px">◷</div><div class="card" style="flex:1;padding:0;height:54px;display:flex;align-items:center;justify-content:center;font-size:22px">✓</div><div class="card" style="flex:1;padding:0;height:54px;display:flex;align-items:center;justify-content:center;font-size:22px">◳</div></div>
+        <p>Iconos simples y QR integrados. Bloques reutilizables que mantienen todo dentro del mismo lenguaje.</p>
+      </div>
+    </div>
+
+    <div class="section-header reveal" style="margin-top:64px;margin-bottom:0">
+      <span class="eyebrow">04.1 · Ritmo & motion</span>
+      <h2>Movimiento que <span class="serif-italic">guía la lectura.</span></h2>
+      <p>Tomamos como referencia de ritmo y composición piezas modernas de digital signage institucional: transiciones suaves, entradas de texto escalonadas y duración breve. El motion nunca distrae — ordena la mirada.</p>
+    </div>
+    <div class="video-wrap reveal" data-yt="4FCcKbrIRK4" tabindex="0" role="button" aria-label="Referencia de ritmo visual">
+      <div class="video-cover" style="background:linear-gradient(180deg,rgba(11,8,20,0.35) 0%,rgba(11,8,20,0.72) 100%),url('https://img.youtube.com/vi/4FCcKbrIRK4/maxresdefault.jpg') center/cover,url('https://img.youtube.com/vi/4FCcKbrIRK4/hqdefault.jpg') center/cover">
+        <div class="pl"><div class="tri"></div></div>
+        <div class="lbl"><span class="s">Referencia de ritmo · digital signage</span><span class="t">Ritmo, motion y composición en pantalla</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 6 · LAS 9 ESTRUCTURAS ============ -->
+<section class="section section-darker" id="estructuras" style="padding-bottom:24px">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">05 · El desarrollo inicial</span>
+      <h2>Las 9 estructuras, <span class="serif-italic">vistas en pantalla.</span></h2>
+      <p>Cada estructura es una serie breve de placas animadas con su propio eje comunicacional. A la derecha, una simulación de cómo se vería en las pantallas internas del Hospital.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" style="padding-bottom:48px">
+  <div class="struct-list">
+
+    <!-- 01 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 01</div>
+          <h3>Lo que nos une</h3>
+          <div class="concept">Cultura e identidad Austral</div>
+          <p>Reforzar el sentido compartido del trabajo diario y conectar a cada colaborador con la misión institucional. La pieza emocional que abre el sistema.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Propósito</span>
+            <span class="chip"><b>Formato</b> Serie institucional · 4 placas</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Fundido suave sobre fotografía institucional; el texto entra línea por línea con ritmo pausado y cierre en el wordmark Austral.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="ph"></div><div class="ph-grain"></div>
+            <div class="scr scr--photo">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Nuestro propósito</div>
+              <div class="scr-body">
+                <div class="scr-title">Cuidar a las personas con <span style="color:#9DB0FF">excelencia</span> y humanidad.</div>
+              </div>
+              <div class="scr-foot"><span class="scr-tag">Somos parte de algo más grande</span></div>
+              <div class="scr-dots"><i></i><i></i><i class="on"></i><i></i></div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Placa 3 de 4</span><span>Lo que nos une</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 02 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 02</div>
+          <h3>Austral Conecta</h3>
+          <div class="concept">Canales institucionales / participación</div>
+          <p>Promover el seguimiento y la participación en los canales oficiales del Hospital, integrando redes sin perder institucionalidad.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Comunidad digital</span>
+            <span class="chip"><b>Formato</b> Serie breve con QR</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> El QR aparece con leve escala y los iconos de redes entran en cascada; CTA final "Escaneá y seguinos".</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--teal">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Austral Conecta</div>
+              <div class="scr-body">
+                <div class="scr-title">También estamos conectados en redes.</div>
+                <div class="qr-wrap" style="margin-top:auto">
+                  <div class="qr"><svg><use href="#qr"></use></svg></div>
+                  <div class="qr-cta">Escaneá el QR<br>y seguinos.</div>
+                  <div class="scr-social" style="margin-left:auto"><div class="ic">ig</div><div class="ic">f</div><div class="ic">in</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Placa 4 de 4</span><span>Austral Conecta</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 03 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 03</div>
+          <h3>El encuentro que nos reúne</h3>
+          <div class="concept">Comunidad interna</div>
+          <p>Comunicar el encuentro mensual #SomosAustral con un recordatorio recurrente y editable: solo se actualizan fecha y lugar.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Comunidad</span>
+            <span class="chip"><b>Formato</b> Recordatorio editable</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> El hashtag entra con energía y la fecha se destaca con un realce cálido; tono comunitario.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--soft">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker" style="color:var(--austral)">Comunidad interna</div>
+              <div class="scr-body">
+                <div class="scr-title">Llega una nueva edición de <span class="hl">#SomosAustral</span></div>
+                <div class="scr-rule"></div>
+                <div class="scr-agenda">
+                  <div class="ag-row"><span class="d">JUE</span> Tercer jueves de cada mes · 12:30 h</div>
+                  <div class="ag-row"><span class="d">SUM</span> Salón de usos múltiples · Planta baja</div>
+                </div>
+                <div class="scr-sub" style="margin-top:6px">Un espacio para encontrarnos y seguir construyendo comunidad.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Plantilla editable</span><span>El encuentro que nos reúne</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 04 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 04</div>
+          <h3>Austral en movimiento</h3>
+          <div class="concept">Información operativa · Servicio de chárter</div>
+          <p>Comunicar disponibilidad y acceso al servicio de chárter con una placa funcional y clara, lista para consultar recorridos por canal interno.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Operativo</span>
+            <span class="chip"><b>Formato</b> Placa funcional + QR</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Un recorrido que se traza punto a punto; horarios que entran ordenados, QR de consulta al cierre.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--soft">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker" style="color:var(--austral)">Austral en movimiento</div>
+              <div class="scr-body">
+                <div class="scr-title">Servicio de <span class="hl">chárter</span> Austral.</div>
+                <div class="scr-steps">
+                  <div class="st"><div class="n">◷</div><div class="t">Recorridos y horarios disponibles</div></div>
+                  <div class="st"><div class="n">◳</div><div class="t">Acompaña tu llegada y regreso</div></div>
+                </div>
+                <div class="qr-wrap" style="margin-top:8px"><div class="qr"><svg><use href="#qr"></use></svg></div><div class="qr-cta">Consultá recorridos<br>por canal interno.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Placa funcional</span><span>Austral en movimiento</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 05 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 05</div>
+          <h3>Crecer para cuidar</h3>
+          <div class="concept">Formación y desarrollo</div>
+          <p>Promover la formación continua con una agenda mensual editable de capacitaciones transversales y un CTA de inscripción claro.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Capacitación</span>
+            <span class="chip"><b>Formato</b> Agenda mensual editable</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Las filas de la agenda entran escalonadas; la fecha próxima se resalta sutilmente.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--teal">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Crecer para cuidar</div>
+              <div class="scr-body">
+                <div class="scr-title">Capacitarnos también es cuidarnos.</div>
+                <div class="scr-rule"></div>
+                <div class="scr-agenda">
+                  <div class="ag-row"><span class="d">06/06</span> Seguridad del paciente · 10 h</div>
+                  <div class="ag-row"><span class="d">14/06</span> Comunicación en equipos · 14 h</div>
+                  <div class="ag-row"><span class="d">21/06</span> Calidad y procesos · 11 h</div>
+                </div>
+              </div>
+              <div class="scr-foot"><span class="scr-tag">Sumate a las próximas instancias →</span></div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Agenda del mes</span><span>Crecer para cuidar</span></div>
+        </div>
+      </div></div>
+    </div>
+    <!-- 06 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 06</div>
+          <h3>La pasión también se juega</h3>
+          <div class="concept">Entretenimiento / comunidad · Prode Austral</div>
+          <p>Generar participación y cercanía con una placa lúdica de estética deportiva, que invita a sumarse al Prode interno.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Entretenimiento</span>
+            <span class="chip"><b>Formato</b> Placa lúdica</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Marcador tipo "flip" deportivo; energía alta sin perder el tono institucional.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--teal">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Prode Austral</div>
+              <div class="scr-body">
+                <div class="scr-title">¿Ya hiciste <span style="color:var(--austral-warm)">tu jugada?</span></div>
+                <div class="scr-score">
+                  <div class="team"><div class="crest"></div>Equipo A</div>
+                  <div class="sc">2</div><div class="vs">VS</div><div class="sc">1</div>
+                  <div class="team"><div class="crest"></div>Equipo B</div>
+                </div>
+                <div class="scr-sub" style="margin-top:8px">Sumate, competí y divertite. Consultá cómo participar por los canales internos.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Contenido lúdico</span><span>La pasión también se juega</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 07 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 07</div>
+          <h3>Historias que cuidan</h3>
+          <div class="concept">Reconocimiento institucional · Enfermería</div>
+          <p>Poner en valor al equipo de Enfermería con un teaser emocional que invita a ver el video completo mediante QR.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Reconocimiento</span>
+            <span class="chip"><b>Formato</b> Teaser + QR al video</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Retrato humano con leve movimiento (ken burns); el QR aparece al final con un CTA cálido.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="ph"></div><div class="ph-grain"></div>
+            <div class="scr scr--photo">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Historias que cuidan</div>
+              <div class="scr-body">
+                <div class="scr-title">El cuidado también tiene <span style="color:#9DB0FF">nombre propio.</span></div>
+                <div class="qr-wrap" style="margin-top:auto"><div class="qr"><svg><use href="#qr"></use></svg></div><div class="qr-cta">Escaneá el QR<br>y mirá el video de Enfermería.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Teaser emocional</span><span>Historias que cuidan</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 08 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 08</div>
+          <h3>Un logro de todos</h3>
+          <div class="concept">Orgullo institucional · 5ª acreditación JCI</div>
+          <p>Comunicar la 5ª acreditación JCI como un resultado colectivo, con un diseño sobrio centrado en la excelencia y el equipo.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Orgullo institucional</span>
+            <span class="chip"><b>Formato</b> Serie institucional</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> El sello JCI aparece con un brillo sutil; ritmo solemne y elegante.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="ph"></div><div class="ph-grain"></div>
+            <div class="scr scr--photo">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker">Un logro de todos</div>
+              <div class="scr-body" style="align-items:flex-start">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div style="width:clamp(34px,6vw,58px);height:clamp(34px,6vw,58px);border-radius:50%;border:2px solid #9DB0FF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(10px,1.6vw,15px);color:#9DB0FF;flex-shrink:0">5ª</div>
+                  <div class="scr-title" style="font-size:clamp(15px,2.8vw,26px)">Acreditación <span style="color:#9DB0FF">JCI.</span></div>
+                </div>
+                <div class="scr-sub" style="max-width:100%">Calidad, seguridad y mejora continua. Gracias por ser parte de este camino de excelencia.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Serie institucional</span><span>Un logro de todos</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 09 -->
+    <div class="struct reveal">
+      <div class="container"><div class="struct-grid">
+        <div class="struct-info">
+          <div class="struct-num">ESTRUCTURA 09</div>
+          <h3>Soporte en un clic</h3>
+          <div class="concept">Información operativa · Service Desk</div>
+          <p>Ordenar las solicitudes internas con una infografía simple de tres pasos que agiliza el soporte tecnológico.</p>
+          <div class="struct-meta">
+            <span class="chip"><b>Eje</b> Operativo</span>
+            <span class="chip"><b>Formato</b> Paso a paso visual</span>
+          </div>
+          <div class="motion-note"><b>Animación sugerida</b> Los pasos numerados se encienden 1 → 2 → 3 con iconografía tecnológica simple.</div>
+        </div>
+        <div class="tv">
+          <div class="screen">
+            <div class="scr scr--soft">
+              <div class="scr-mark"><span class="scr-logo" role="img" aria-label="Hospital Universitario Austral"></span></div>
+              <div class="scr-kicker" style="color:var(--austral)">Service Desk</div>
+              <div class="scr-body">
+                <div class="scr-title">¿Necesitás <span class="hl">soporte?</span></div>
+                <div class="scr-steps">
+                  <div class="st"><div class="n">1</div><div class="t">Ingresá al canal correspondiente</div></div>
+                  <div class="st"><div class="n">2</div><div class="t">Detallá tu solicitud</div></div>
+                  <div class="st"><div class="n">3</div><div class="t">Seguí el caso</div></div>
+                </div>
+                <div class="scr-sub" style="margin-top:8px">Cuanto más clara la información, más ágil la respuesta.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-foot"><span class="live"><span class="dot"></span>Infografía paso a paso</span><span>Soporte en un clic</span></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+<!-- ============ 7 · ESTRUCTURAS FUTURAS ============ -->
+<section class="section section-purple-deep">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow" style="color:var(--cyan)">06 · Crece sin rehacerse</span>
+      <h2 style="color:#fff">El sistema está pensado <span class="serif-italic">para escalar.</span></h2>
+      <p style="color:rgba(255,255,255,0.82)">Estas líneas se suman cuando el Hospital lo decida, reutilizando las mismas plantillas y la identidad ya definida. Crecer no implica empezar de cero.</p>
+    </div>
+    <div class="cards cards-4 reveal">
+      <div class="card"><div class="k">— Futuro</div><h4>Agenda interna del mes</h4><p>Lo que pasa en el Hospital, en un vistazo.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Reconocimientos internos</h4><p>Aniversarios, equipos y trayectorias.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Minuto seguridad</h4><p>Tips breves de seguridad y prevención.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Sabías que…</h4><p>Datos y curiosidades institucionales.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Austral responde</h4><p>Preguntas frecuentes del personal.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Pausa activa</h4><p>Micro-rutinas de bienestar para el día.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Trivia Austral</h4><p>Juego liviano que invita a participar.</p></div>
+      <div class="card"><div class="k">— Futuro</div><h4>Detrás del cuidado</h4><p>Historias humanas de los equipos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · PLANTILLAS EDITABLES ============ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">07 · Autonomía del Hospital</span>
+      <h2>Plantillas que <span class="serif-italic">mantienen la coherencia.</span></h2>
+      <p>Entregamos un kit de plantillas editables para que el Hospital genere comunicaciones por su cuenta — siempre dentro del mismo lenguaje visual. 4 plantillas gráficas para uso interno y 4 plantillas audiovisuales reutilizables por Popcorn.</p>
+    </div>
+
+    <h3 style="color:var(--cyan);font-size:13px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:18px" class="reveal">4 plantillas gráficas editables</h3>
+    <div class="cards cards-4 reveal" style="margin-bottom:48px">
+      <div class="card"><div class="ico">📄</div><h4>Placa informativa</h4><p>Avisos, recordatorios, novedades y comunicaciones operativas.</p></div>
+      <div class="card"><div class="ico">🗓️</div><h4>Agenda / calendario</h4><p>Capacitaciones, encuentros y campañas internas.</p></div>
+      <div class="card"><div class="ico">🔢</div><h4>Paso a paso</h4><p>Instructivos, procesos internos y solicitudes.</p></div>
+      <div class="card"><div class="ico">🎲</div><h4>Entretenimiento</h4><p>Trivias, Prode, encuestas y desafíos.</p></div>
+    </div>
+
+    <h3 style="color:var(--cyan);font-size:13px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:18px" class="reveal">4 plantillas audiovisuales reutilizables</h3>
+    <div class="cards cards-2 reveal">
+      <div class="card"><div class="k">— Reemplazo simple</div><h4>Diseñadas para actualizarse en minutos</h4><p>Preparadas para cambiar textos e imágenes sin tocar la animación. Popcorn las reutiliza para producir piezas nuevas más rápido, manteniendo el estándar visual aprobado.</p></div>
+      <div class="card"><div class="k">— Mismo lenguaje</div><h4>Coherencia garantizada en cada salida</h4><p>Cada plantilla nace del sistema visual Austral: transiciones, tipografías y paleta ya definidas. La cartelera siempre se ve como una sola voz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · SISTEMA MENSUAL ============ -->
+<section class="section section-darker" id="actualizacion">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">08 · Que la cartelera siga viva</span>
+      <h2>Un acompañamiento mensual, <span class="serif-italic">no un entregable que se apaga.</span></h2>
+      <p>El valor real de la cartelera está en mantenerla activa, fresca y relevante mes a mes. Por eso el servicio incluye gestión y renovación continua.</p>
+    </div>
+
+    <div class="cards cards-3 reveal">
+      <div class="card"><div class="qty" style="font-size:40px;font-weight:800;color:var(--cyan);letter-spacing:-0.03em;line-height:1;margin-bottom:10px">4</div><h4>Cambios institucionales / mes</h4><p>Actualización de contenidos operativos o institucionales y adaptaciones sobre plantillas existentes.</p></div>
+      <div class="card"><div class="qty" style="font-size:40px;font-weight:800;color:var(--cyan);letter-spacing:-0.03em;line-height:1;margin-bottom:10px">8</div><h4>Contenidos de entretenimiento / mes</h4><p>Renovación de piezas lúdicas para mantener el dinamismo y el interés en pantalla.</p></div>
+      <div class="card"><div class="qty" style="font-size:40px;font-weight:800;color:var(--cyan);letter-spacing:-0.03em;line-height:1;margin-bottom:10px">∞</div><h4>Gestión y subida a plataforma</h4><p>Nos ocupamos de la carga, la programación y el mantenimiento de la coherencia visual.</p></div>
+    </div>
+
+    <div class="section-header reveal" style="margin-top:64px;margin-bottom:24px">
+      <h3 style="font-size:clamp(20px,2.4vw,28px);color:#fff">Entretenimiento que se renueva: <span class="serif-italic">la galería de Popcorn.</span></h3>
+      <p>Incorporamos piezas dinámicas y lúdicas desde la biblioteca de contenidos de Popcorn, rotándolas cada mes para que la programación nunca se vuelva repetitiva. <a href="https://somospopcorn.com/galeria" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:600;border-bottom:1px solid rgba(94,234,212,0.4)">Ver galería de Somos Popcorn →</a></p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal" style="background:linear-gradient(160deg,#0a7d3c 0%,#04562a 100%)">
+        <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:44px;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))">⚽</div>
+        <span>Mundial Trivia</span>
+      </div>
+      <div class="gal" style="background:radial-gradient(circle at 50% 34%,#2c2c2c 0%,#0a0a0a 100%)">
+        <div style="position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:44px;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))">😄</div>
+        <span style="color:#E50914;font-weight:800;letter-spacing:0.04em">EMOJIFLIX</span>
+      </div>
+      <div class="gal" style="background:linear-gradient(160deg,#1825AA 0%,#121A66 100%)">
+        <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:42px;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))">💬</div>
+        <span>¿Cómo hablamos<br>los argentinos?</span>
+      </div>
+      <div class="gal" style="background:linear-gradient(160deg,#13A89A 0%,#0E8C7F 100%)">
+        <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:42px;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))">🩺</div>
+        <span>Salud de Bolsillo</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 10 · INVERSIÓN ============ -->
+<section class="section section-light" id="inversion" style="background:#EFEFF3">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">09 · Alcance e inversión</span>
+      <h2>Una propuesta clara, <span class="serif-italic" style="color:var(--purple)">armada a la medida del Hospital.</span></h2>
+      <p>Elegí el alcance de estructuras llave en mano. Sumá las plantillas gráficas si las necesitás. El total se actualiza abajo en tiempo real. El acompañamiento mensual se factura aparte como servicio recurrente.</p>
+    </div>
+
+    <div class="inv-block reveal">
+      <div style="display:inline-block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#fff;background:var(--purple);font-weight:800;padding:7px 16px;border-radius:999px;margin-bottom:20px">Por única vez · Start-up del sistema</div>
+      <h3 style="color:var(--purple-deep);font-size:15px;margin-bottom:16px">Estructuras animadas y diseñadas · llave en mano</h3>
+      <div class="tier-list">
+        <div class="tier-row" data-price="555000" data-count="3">
+          <div class="mk"></div>
+          <div class="tq">3</div><div class="tl">estructuras</div>
+          <div class="tp">$555.000<small>+ IVA</small></div>
+        </div>
+        <div class="tier-row" data-price="1055000" data-count="6">
+          <div class="mk"></div>
+          <div class="tq">6</div><div class="tl">estructuras</div>
+          <div class="tp">$1.055.000<small>+ IVA</small></div>
+        </div>
+        <div class="tier-row selected" data-price="1500000" data-count="9">
+          <div class="best">Alcance propuesto</div>
+          <div class="mk"></div>
+          <div class="tq">9</div><div class="tl">estructuras</div>
+          <div class="tp">$1.500.000<small>+ IVA</small></div>
+        </div>
+        <div class="tier-row" data-price="2675000" data-count="17">
+          <div class="mk"></div>
+          <div class="tq">17</div><div class="tl">estructuras</div>
+          <div class="tp">$2.675.000<small>+ IVA</small></div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--purple-deep);font-size:15px;margin:8px 0 4px">Sumá a tu alcance</h3>
+      <div class="addon-list">
+        <div class="addon-row" data-type="check" data-price="626000" data-id="plantillas">
+          <div class="mk"></div>
+          <div class="addon-info"><h4>4 plantillas gráficas editables</h4><p>Placa informativa, agenda, paso a paso y entretenimiento. Pago único, para uso interno del Hospital.</p></div>
+          <div class="addon-price">+ $626.000<small>pago único + IVA</small></div>
+        </div>
+      </div>
+
+      <div class="total-widget">
+        <div class="total-line"><span id="line-estructuras-label">Estructuras llave en mano · 9 estructuras</span><span class="amt" id="estructuras-amount">$1.500.000</span></div>
+        <div class="total-line muted" id="line-plantillas"><span>+ 4 plantillas gráficas editables</span><span class="amt" id="plantillas-amount">$0</span></div>
+        <div class="total-line final">
+          <div><div class="label-text">Total start-up · pago único</div></div>
+          <div class="amt-big" id="total-amount">$1.500.000<small>ARS + IVA</small></div>
+        </div>
+      </div>
+
+      <p class="inv-disclaimer reveal">Los valores de start-up son por única vez. Incluye también las 4 plantillas audiovisuales reutilizables. El IVA se aplica sobre todos los conceptos. El servicio mensual recurrente se detalla a continuación.</p>
+    </div>
+
+    <!-- BLOQUE B · MENSUAL RECURRENTE -->
+    <div style="margin-top:48px;background:linear-gradient(135deg,var(--purple-deep),var(--purple));border-radius:20px;padding:36px;color:#fff" class="reveal">
+      <div style="display:inline-block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--cyan);font-weight:800;padding:6px 14px;border-radius:999px;margin-bottom:18px">Mensual · Servicio recurrente fijo</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px">
+        <div style="font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1">$686.000</div>
+        <div style="font-size:15px;color:rgba(255,255,255,0.7);font-weight:600">/ mes + IVA</div>
+      </div>
+      <p style="color:rgba(255,255,255,0.78);max-width:640px;margin-bottom:24px">Tarifa mensual fija. Se factura aparte del start-up y mantiene la cartelera viva, actualizada y dinámica mes a mes.</p>
+      <div class="incluye">
+        <div class="row"><span class="c">✓</span><span>Hasta <b>4 cambios mensuales</b> institucionales, operativos o de comunicación interna</span></div>
+        <div class="row"><span class="c">✓</span><span>Renovación mensual de <b>8 contenidos de entretenimiento</b> desde la galería de Somos Popcorn</span></div>
+        <div class="row"><span class="c">✓</span><span><b>Gestión de esos contenidos</b> y subida a la plataforma</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 11 · POR QUÉ POPCORN ============ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">10 · Por qué Popcorn</span>
+      <h2>No entregamos videos. <span class="serif-italic">Sostenemos un canal.</span></h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item reveal"><div class="marker">— 01</div><h4>Pensamos el sistema, <span class="serif-italic">no la pieza.</span></h4><p>Diseñamos un ecosistema modular y escalable: cada estructura forma parte de un todo coherente que crece sin rehacerse.</p></div>
+      <div class="diff-item reveal"><div class="marker">— 02</div><h4>Respetamos el manual <span class="serif-italic">de marca Austral.</span></h4><p>Trabajamos sobre la identidad institucional ya aprobada. La cartelera interna se ve y se siente como el Hospital.</p></div>
+      <div class="diff-item reveal"><div class="marker">— 03</div><h4>Experiencia real <span class="serif-italic">en salud y signage.</span></h4><p>Conocemos el universo institucional y el lenguaje del digital signage: lectura rápida, tono humano, calidad sostenida.</p></div>
+      <div class="diff-item reveal"><div class="marker">— 04</div><h4>Acompañamiento <span class="serif-italic">mes a mes.</span></h4><p>No desaparecemos tras la entrega. Mantenemos la cartelera activa, fresca y alineada con un mismo responsable de extremo a extremo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="cierre">
+  <div class="container">
+    <div class="insight-pull reveal" style="border:none;text-align:center;max-width:880px;margin:0 auto 8px;padding:0">
+      <div class="quote" style="color:#fff">Hay pantallas que solo informan. <span class="serif-italic">Y hay pantallas que construyen cultura.</span></div>
+    </div>
+    <h2 class="reveal">Un canal interno vivo, dinámico y sostenible.</h2>
+    <p class="reveal">La cartelería interna del Hospital Universitario Austral puede ser mucho más que avisos: un espacio cotidiano que informa, reconoce y acompaña a quienes forman parte de la institución — todos los días, con la misma calidad y la misma voz.</p>
+    <p class="reveal" style="color:var(--cyan);font-size:16px;font-weight:600;margin-top:10px">Acompañar la experiencia de quienes cuidan, también es cuidar.</p>
+    <a href="#contacto" class="btn btn-cyan reveal">Avanzar con la propuesta &rarr;</a>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMOS PASOS ============ -->
+<section class="section section-light" id="contacto">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow">11 · Para arrancar</span>
+      <h2>De la propuesta <span class="serif-italic" style="color:var(--purple)">a la primera pantalla.</span></h2>
+    </div>
+    <div class="pasos-grid">
+      <div class="paso reveal"><div class="paso-num">01</div><h4>Confirmación</h4><p>Definimos el alcance de estructuras y el inicio del acompañamiento mensual. Firma y plan de pagos.</p></div>
+      <div class="paso reveal"><div class="paso-num">02</div><h4>Kickoff visual</h4><p>Alineamos sobre el manual de marca Austral, materiales fotográficos y los primeros contenidos.</p></div>
+      <div class="paso reveal"><div class="paso-num">03</div><h4>Diseño & animación</h4><p>Desarrollamos las estructuras y las plantillas. Validación y ajustes con el equipo del Hospital.</p></div>
+      <div class="paso reveal"><div class="paso-num">04</div><h4>En pantalla</h4><p>Carga, programación y puesta en marcha. Arranca el ciclo mensual de renovación de contenidos.</p></div>
+    </div>
+    <div class="section-cta">
+      <a href="#" class="btn btn-primary js-cta-advance" style="font-size:16px;padding:16px 32px">Quiero avanzar con la propuesta &rarr;</a>
+      <p style="margin-top:18px;font-size:13px;color:var(--gray-500)">demianlinet@somospopcorn.com · Propuesta válida hasta el 13 de junio de 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <div class="logo" role="img" aria-label="Popcorn"></div>
+        <div><strong>Popcorn</strong><p>Marketing digital, comunicación y digital signage · Buenos Aires</p></div>
+      </div>
+      <div class="footer-validity"><span>Propuesta válida hasta</span><strong>13 de junio de 2026</strong></div>
+      <div class="footer-contact">
+        <div class="label">Contacto directo</div>
+        <div class="email">demianlinet@somospopcorn.com</div>
+        <div class="who">Demian Linetzky · Popcorn</div>
+      </div>
+    </div>
+    <div class="footer-tagline">Cartelería interna que cuida la cultura. · Hospital Universitario Austral × Popcorn</div>
+  </div>
+</footer>
+
+<script>
+/* ===== SELECTOR DE INVERSIÓN ===== */
+(function(){
+  var tiers=document.querySelectorAll('.tier-row');
+  var addons=document.querySelectorAll('.addon-row[data-type="check"]');
+  var estLabel=document.getElementById('line-estructuras-label');
+  var estAmt=document.getElementById('estructuras-amount');
+  var planLine=document.getElementById('line-plantillas');
+  var planAmt=document.getElementById('plantillas-amount');
+  var totalAmt=document.getElementById('total-amount');
+  function fmt(n){return '$'+n.toLocaleString('es-AR');}
+  function recalc(){
+    var sel=document.querySelector('.tier-row.selected');
+    var base=sel?parseInt(sel.dataset.price,10):0;
+    var count=sel?sel.dataset.count:'';
+    estLabel.textContent='Estructuras llave en mano · '+count+' estructuras';
+    estAmt.textContent=fmt(base);
+    var extra=0;
+    addons.forEach(function(a){if(a.classList.contains('selected'))extra+=parseInt(a.dataset.price,10);});
+    if(extra>0){planLine.classList.remove('muted');planAmt.textContent='+ '+fmt(extra);}
+    else{planLine.classList.add('muted');planAmt.textContent='$0';}
+    totalAmt.innerHTML=fmt(base+extra)+'<small>ARS + IVA</small>';
+  }
+  tiers.forEach(function(t){t.addEventListener('click',function(){tiers.forEach(function(x){x.classList.remove('selected');});t.classList.add('selected');recalc();});});
+  addons.forEach(function(a){a.addEventListener('click',function(){a.classList.toggle('selected');recalc();});});
+  recalc();
+})();
+
+/* ===== CTA MAILTO (arma el cuerpo con lo elegido) ===== */
+(function(){
+  var ctas=Array.from(document.querySelectorAll('.js-cta-advance'));
+  var TO='demianlinet@somospopcorn.com';
+  var SUBJECT='Quiero avanzar con la propuesta de cartelería digital interna Austral';
+  function fmt(n){return '$'+n.toLocaleString('es-AR');}
+  function buildMailto(){
+    var tier=document.querySelector('.tier-row.selected');
+    var count=tier?tier.dataset.count:'9';
+    var base=tier?parseInt(tier.dataset.price,10):1500000;
+    var plan=document.querySelector('.addon-row[data-id="plantillas"]');
+    var planOn=plan&&plan.classList.contains('selected');
+    var total=base+(planOn?626000:0);
+    var L=[];
+    L.push('Hola Demian,');
+    L.push('');
+    L.push('Quiero avanzar con la propuesta de cartelería digital interna para el Hospital Universitario Austral.');
+    L.push('');
+    L.push('— Lo que elegimos —');
+    L.push('• Estructuras llave en mano: '+count+' estructuras — '+fmt(base)+' + IVA');
+    if(planOn){L.push('• 4 plantillas gráficas editables — $626.000 + IVA');}
+    L.push('• Total start-up (única vez): '+fmt(total)+' + IVA');
+    L.push('• Servicio mensual recurrente: $686.000 + IVA');
+    L.push('');
+    L.push('Quedamos en contacto para coordinar los próximos pasos.');
+    var body=L.join('\n');
+    return 'mailto:'+TO+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(body);
+  }
+  function refresh(){var m=buildMailto();ctas.forEach(function(a){a.href=m;});}
+  document.querySelectorAll('.tier-row,.addon-row[data-type="check"]').forEach(function(el){el.addEventListener('click',function(){setTimeout(refresh,0);});});
+  ctas.forEach(function(a){a.addEventListener('click',function(){a.href=buildMailto();});});
+  refresh();
+})();
+
+/* ===== VIDEO REFERENCIA ===== */
+(function(){
+  document.querySelectorAll('[data-yt]').forEach(function(el){
+    function play(){
+      if(el.classList.contains('playing'))return;
+      var iframe=document.createElement('iframe');
+      iframe.src='https://www.youtube.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.title='Referencia de ritmo visual';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.setAttribute('allowfullscreen','');
+      el.classList.add('playing');el.appendChild(iframe);
+    }
+    el.addEventListener('click',play);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});
+  });
+})();
+
+/* ===== SCROLL REVEAL ===== */
+(function(){
+  if(typeof IntersectionObserver==='undefined'){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in-view');});return;}
+  document.querySelectorAll('.cards,.vis-grid,.diff-grid,.pasos-grid,.tier-list,.gal-grid,.incluye').forEach(function(grid){
+    Array.prototype.forEach.call(grid.children,function(child,i){
+      if(child.classList.contains('reveal')){var d=Math.min(i,4);if(d>0)child.classList.add('delay-'+d);}
+    });
+  });
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in-view');obs.unobserve(entry.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+})();
+</script>
+
+</body>
+</html>
